@@ -1,4 +1,4 @@
-name: FreePT TEST 2.8.3 OPPO user APK (new package, no Firebase)
+name: FreePT TEST 2.8.3 OPPO user APK (applicationId oppo, no Firebase)
 # Same build as 2.8.0 (commit e90da9b, bridge-android-staging.yml with the
 # storage-fix branch flags). Same code as 2.8.2; only versionCode raised to 100
 # so it installs over any older or hidden copy on the phone.
@@ -91,7 +91,7 @@ jobs:
           from pathlib import Path
           p=Path('capacitor.config.json');d=json.loads(p.read_text())
           assert d.get('appId')=='it.freept.app'
-          d['appId']='it.freept.bridge.oppo';d['appName']='FreePT'
+          d['appId']='it.freept.bridge.next';d['appName']='FreePT TEST'
           p.write_text(json.dumps(d,indent=2)+'\n')
           PY
           npx cap add android
@@ -123,6 +123,13 @@ jobs:
           PY2
           grep -Fq 'versionCode 100' android/app/build.gradle
           grep -Fq 'versionName "2.8.3"' android/app/build.gradle
+          python3 - <<'PY2'
+          from pathlib import Path
+          p=Path('android/app/build.gradle');s=p.read_text()
+          assert s.count('applicationId "it.freept.bridge.next"')==1
+          p.write_text(s.replace('applicationId "it.freept.bridge.next"','applicationId "it.freept.bridge.oppo"',1))
+          PY2
+          grep -Fq 'applicationId "it.freept.bridge.oppo"' android/app/build.gradle
           grep -Fq 'IDLE_STOP_MS=180000' android/app/src/main/java/it/freept/bridge/next/BridgeTxService.java
           python3 - <<'PY'
           from pathlib import Path
