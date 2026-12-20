@@ -20,7 +20,7 @@ if not match:
 package = match.group(1)
 target = os.environ.get("FREEPT_BRIDGE_INSTALL_TARGET", "staging")
 if target == "staging":
-    if package != "it.freept.bridge.next":
+    if package not in ("it.freept.bridge.next", "it.freept.bridge.oppo"):
         raise SystemExit("Staging installer refuses non-staging app ID")
 elif target == "production":
     if package != "it.freept.app" or os.environ.get("FREEPT_BRIDGE_PRODUCTION_OPT_IN") != "I_ACCEPT_PRODUCTION_BRIDGE":
